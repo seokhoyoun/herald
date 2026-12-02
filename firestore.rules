@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /blog_daily_views/{viewDate} {
+      allow read: if true;
+      allow create: if viewDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && request.resource.data.keys().hasOnly(['view_date', 'view_count', 'updated_at'])
+        && request.resource.data.view_date == viewDate
+        && request.resource.data.view_count == 1
+        && request.resource.data.updated_at == request.time;
+      allow update: if request.resource.data.keys().hasOnly(['view_date', 'view_count', 'updated_at'])
+        && request.resource.data.view_date == resource.data.view_date
+        && request.resource.data.view_count == resource.data.view_count + 1
+        && request.resource.data.updated_at == request.time;
+    }
+
+    match /post_comments/{commentId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['post_slug', 'author_id', 'author_name', 'body', 'created_at', 'updated_at'])
+        && request.resource.data.author_id == request.auth.uid
+        && request.resource.data.post_slug is string
+        && request.resource.data.post_slug.size() > 0
+        && (request.resource.data.author_name == null || request.resource.data.author_name is string)
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 5000
+        && request.resource.data.created_at == request.time
+        && request.resource.data.updated_at == request.time;
+      allow update, delete: if request.auth != null
+        && resource.data.author_id == request.auth.uid;
+    }
+
+    match /workout_logs/{logId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['author_id', 'title', 'content', 'workout_date', 'created_at', 'updated_at'])
+        && request.resource.data.author_id == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0
+        && request.resource.data.workout_date is string
+        && request.resource.data.workout_date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && request.resource.data.created_at == request.time
+        && request.resource.data.updated_at == request.time;
+      allow update, delete: if request.auth != null
+        && resource.data.author_id == request.auth.uid;
+    }
+  }
+}

@@ -1,6 +1,25 @@
-import { $, component$, Slot, useSignal, useVisibleTask$ } from "@builder.io/qwik";
+import {
+  $,
+  component$,
+  Slot,
+  useSignal,
+  useVisibleTask$,
+} from "@builder.io/qwik";
 import { useLocation } from "@builder.io/qwik-city";
-import { getSupabaseClient } from "../../lib/supabase";
+import { onAuthStateChanged } from "firebase/auth";
+import {
+  addDoc,
+  collection,
+  getDocs,
+  query,
+  serverTimestamp,
+  where,
+} from "firebase/firestore";
+import {
+  getFirebaseAuth,
+  getFirestoreDb,
+  toIsoDateString,
+} from "../../lib/firebase";
 
 type PostComment = {
   id: string;
@@ -10,9 +29,7 @@ type PostComment = {
 };
 
 const resolvePostSlug = (pathname: string, baseUrl: string) => {
-  const normalizedBase = baseUrl.endsWith("/")
-    ? baseUrl.slice(0, -1)
-    : baseUrl;
+  const normalizedBase = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
   const trimmedPath =
     normalizedBase && pathname.startsWith(normalizedBase)
       ? pathname.slice(normalizedBase.length)
@@ -51,16 +68,6 @@ export default component$(() => {
   const authorName = useSignal<string | null>(null);
   const body = useSignal("");
 
-  const loadSession = $(async () => {
-    const supabase = getSupabaseClient();
-    const { data } = await supabase.auth.getUser();
-    userId.value = data.user?.id ?? null;
-    authorName.value =
-      (data.user?.user_metadata?.name as string | undefined) ??
-      data.user?.email?.split("@")[0] ??
-      null;
-  });
-
   const loadComments = $(async () => {
     const postSlug = resolvePostSlug(location.url.pathname, baseUrl);
     if (!postSlug) {
@@ -70,17 +77,31 @@ export default component$(() => {
     }
     isLoading.value = true;
     error.value = null;
-    const supabase = getSupabaseClient();
-    const { data, error: fetchError } = await supabase
-      .from("post_comments")
-      .select("id, author_name, body, created_at")
-      .eq("post_slug", postSlug)
-      .order("created_at", { ascending: false });
-    if (fetchError) {
+    try {
+      const db = getFirestoreDb();
+      const commentsQuery = query(
+        collection(db, "post_comments"),
+        where("post_slug", "==", postSlug),
+      );
+      const snapshot = await getDocs(commentsQuery);
+      comments.value = snapshot.docs
+        .map((item) => {
+          const data = item.data();
+          return {
+            id: item.id,
+            author_name:
+              typeof data.author_name === "string" ? data.author_name : null,
+            body: typeof data.body === "string" ? data.body : "",
+            created_at: toIsoDateString(data.created_at),
+          };
+        })
+        .sort(
+          (a, b) =>
+            (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0),
+        );
+    } catch (fetchError) {
       comments.value = [];
-      error.value = `댓글을 불러오지 못했습니다: ${fetchError.message}`;
-    } else {
-      comments.value = data ?? [];
+      error.value = `댓글을 불러오지 못했습니다: ${fetchError instanceof Error ? fetchError.message : String(fetchError)}`;
     }
     isLoading.value = false;
   });
@@ -106,23 +127,21 @@ export default component$(() => {
     }
 
     isSaving.value = true;
-    const supabase = getSupabaseClient();
-    const { error: insertError } = await supabase.from("post_comments").insert({
-      post_slug: postSlug,
-      author_id: userId.value,
-      author_name: authorName.value,
-      body: trimmedBody,
-    });
-
-    if (insertError) {
-      const code = insertError.code ? ` (${insertError.code})` : "";
-      const details = insertError.details ? ` / ${insertError.details}` : "";
-      const hint = insertError.hint ? ` / hint: ${insertError.hint}` : "";
-      error.value = `댓글 등록 실패: ${insertError.message}${code}${details}${hint}`;
-    } else {
+    try {
+      const db = getFirestoreDb();
+      await addDoc(collection(db, "post_comments"), {
+        post_slug: postSlug,
+        author_id: userId.value,
+        author_name: authorName.value,
+        body: trimmedBody,
+        created_at: serverTimestamp(),
+        updated_at: serverTimestamp(),
+      });
       body.value = "";
       notice.value = "댓글이 등록되었습니다.";
       await loadComments();
+    } catch (insertError) {
+      error.value = `댓글 등록 실패: ${insertError instanceof Error ? insertError.message : String(insertError)}`;
     }
     isSaving.value = false;
   });
@@ -130,23 +149,22 @@ export default component$(() => {
   // eslint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(({ cleanup, track }) => {
     track(() => location.url.pathname);
-    const supabase = getSupabaseClient();
 
-    void loadSession();
     void loadComments();
 
-    const { data: subscription } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        userId.value = session?.user?.id ?? null;
+    try {
+      const auth = getFirebaseAuth();
+      const unsubscribe = onAuthStateChanged(auth, (user) => {
+        userId.value = user?.uid ?? null;
         authorName.value =
-          (session?.user?.user_metadata?.name as string | undefined) ??
-          session?.user?.email?.split("@")[0] ??
-          null;
-      },
-    );
-    cleanup(() => {
-      subscription.subscription.unsubscribe();
-    });
+          user?.displayName ?? user?.email?.split("@")[0] ?? null;
+      });
+      cleanup(() => {
+        unsubscribe();
+      });
+    } catch (authError) {
+      console.warn("[auth] Firebase initialization skipped", authError);
+    }
   });
 
   return (
@@ -156,23 +174,27 @@ export default component$(() => {
           <Slot />
         </div>
 
-        <section class="mt-12 rounded-lg border border-base-content/20 bg-base-100 p-6 md:p-8">
+        <section class="border-base-content/20 bg-base-100 mt-12 rounded-lg border p-6 md:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="m-0 text-2xl">댓글</h2>
-            <span class="text-xs font-secondary uppercase tracking-[0.25em] text-base-content/50">
+            <span class="font-secondary text-base-content/50 text-xs tracking-[0.25em] uppercase">
               {comments.value.length} comments
             </span>
           </div>
 
-          {error.value ? <p class="mt-4 text-sm text-error">{error.value}</p> : null}
+          {error.value ? (
+            <p class="text-error mt-4 text-sm">{error.value}</p>
+          ) : null}
           {notice.value ? (
-            <p class="mt-4 text-sm text-success">{notice.value}</p>
+            <p class="text-success mt-4 text-sm">{notice.value}</p>
           ) : null}
 
           {isLoading.value ? (
-            <p class="mt-6 text-sm text-base-content/60">댓글을 불러오는 중입니다.</p>
+            <p class="text-base-content/60 mt-6 text-sm">
+              댓글을 불러오는 중입니다.
+            </p>
           ) : comments.value.length === 0 ? (
-            <p class="mt-6 text-sm text-base-content/60">
+            <p class="text-base-content/60 mt-6 text-sm">
               아직 댓글이 없습니다. 첫 댓글을 남겨보세요.
             </p>
           ) : (
@@ -180,17 +202,17 @@ export default component$(() => {
               {comments.value.map((comment) => (
                 <article
                   key={comment.id}
-                  class="rounded-md border border-base-content/10 bg-base-100 p-4"
+                  class="border-base-content/10 bg-base-100 rounded-md border p-4"
                 >
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-sm font-semibold text-base-content">
+                    <span class="text-base-content text-sm font-semibold">
                       {comment.author_name ?? "익명"}
                     </span>
-                    <span class="text-xs font-secondary uppercase tracking-[0.12em] text-base-content/50">
+                    <span class="font-secondary text-base-content/50 text-xs tracking-[0.12em] uppercase">
                       {toDisplayDate(comment.created_at)}
                     </span>
                   </div>
-                  <p class="mt-2 whitespace-pre-line text-sm text-base-content/80">
+                  <p class="text-base-content/80 mt-2 text-sm whitespace-pre-line">
                     {comment.body}
                   </p>
                 </article>
@@ -199,23 +221,23 @@ export default component$(() => {
           )}
 
           <form
-            class="mt-8 border-t border-base-content/10 pt-6"
+            class="border-base-content/10 mt-8 border-t pt-6"
             preventdefault:submit
             onSubmit$={submitComment}
           >
             {userId.value ? (
-              <p class="text-sm text-base-content/60">
+              <p class="text-base-content/60 text-sm">
                 로그인 사용자로 댓글을 남깁니다.
               </p>
             ) : (
-              <p class="text-sm text-base-content/60">
+              <p class="text-base-content/60 text-sm">
                 댓글 작성은 상단의 Sign In 후 이용할 수 있습니다.
               </p>
             )}
-            <label class="mt-4 block text-sm font-semibold text-base-content">
+            <label class="text-base-content mt-4 block text-sm font-semibold">
               댓글 작성
               <textarea
-                class="mt-2 min-h-[140px] w-full rounded-md border border-base-content/20 bg-base-100 px-3 py-2 text-sm text-base-content"
+                class="border-base-content/20 bg-base-100 text-base-content mt-2 min-h-[140px] w-full rounded-md border px-3 py-2 text-sm"
                 value={body.value}
                 onInput$={$((event) => {
                   body.value = (event.target as HTMLTextAreaElement).value;

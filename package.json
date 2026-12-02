@@ -8,7 +8,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.0",
+    "firebase": "^12.19.0",
     "katex": "^0.16.27",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"
@@ -28,10 +28,7 @@
     "preview": "qwik build preview && vite preview --open",
     "start": "vite --open --mode ssr --host 0.0.0.0 --port 5173",
     "start:tailscale": "npm run start",
-    "supabase:db:reset": "supabase db reset",
-    "supabase:start": "supabase start",
-    "supabase:status": "supabase status",
-    "supabase:stop": "supabase stop",
+    "migrate:supabase": "node scripts/migrate-supabase-to-firestore.mjs",
     "test": "node --test tests/**/*.test.js",
     "qwik": "qwik"
   },
@@ -45,6 +42,7 @@
     "daisyui": "^5.5.14",
     "eslint": "9.32.0",
     "eslint-plugin-qwik": "^1.18.0",
+    "firebase-admin": "^13.10.0",
     "globals": "16.4.0",
     "lucide-qwik": "^1.0.0",
     "prettier": "3.6.2",
