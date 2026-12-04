@@ -1,39 +1,55 @@
 ﻿---
-title: "SQLite로 만드는 가벼운 블로그"
-excerpt: "SQLite 스키마와 인덱스로 가벼운 블로그를 구축하는 노트."
-description: "SQLite 스키마와 인덱스로 가벼운 블로그를 구축하는 노트."
+title: "작은 개인 프로젝트에 SQLite 하나면 충분했던 이유"
+excerpt: "사이드 프로젝트마다 별도 DB 컨테이너를 띄우다 지쳐서 단일 파일 기반 SQLite와 WAL 모드로 정착하며 정리해 둔 스키마 메모입니다."
+description: "소규모 웹 서비스나 개인 프로젝트에서 무거운 DB 서버 대신 SQLite를 선택할 때의 장점과 기본 인덱스·운영 설정을 다룹니다."
 date: "2026-01-13"
-readTime: "6 min"
+readTime: "5 min"
 tags: ["DB", "SQLite"]
 category: "Dev"
 accent: "sand"
 ---
 
-# SQLite로 만드는 가벼운 블로그
+# 작은 개인 프로젝트에 SQLite 하나면 충분했던 이유
 
-로컬 퍼스트 블로그는 **단순한 스키마**와 **빠른 읽기 경로**가 핵심입니다.
-이 글에서는 초기에 필요한 테이블과 인덱스를 최소로 제안합니다.
+혼자 쓰는 도구나 작은 사이드 프로젝트를 시작할 때도 습관처럼 PostgreSQL이나 MySQL 컨테이너부터 띄우곤 했습니다. 물론 규모가 커질 서비스라면 정석이지만, 한 달에 몇 번 고쳐 쓰는 개인 서버에 DB 데몬을 상주시키고 메모리 수백 메가를 내주며 버전 업그레이드와 덤프 백업 스크립트까지 챙기는 건 배보다 배꼽이 더 큰 일이었습니다.
 
-## 기본 스키마
+동시 쓰기 요청이 초당 수백 건씩 몰리는 서비스가 아니라, 읽기가 대부분이고 가끔 글이나 로그를 적는 용도라면 단일 파일로 동작하는 **SQLite**가 훨씬 관리하기 편했습니다.
+
+## 파일 하나가 곧 데이터베이스라는 단순함
+
+SQLite의 가장 큰 장점은 별도의 네트워크 소켓이나 데몬 프로세스가 없다는 점입니다. 애플리케이션 프로세스가 디스크에 있는 `.db` 파일 하나를 직접 읽고 씁니다.
+
+네트워크 왕복(RTT) 비용이 아예 없으니 로컬 디스크에서 단순 조회 쿼리를 날리면 마이크로초 단위로 응답이 떨어지고, 백업도 거창한 설정 없이 DB 파일(혹은 `sqlite3 app.db ".backup backup.db"`)만 다른 스토리지로 복사해 두면 끝납니다.
+
+다만 기본 저널 모드 그대로 쓰면 읽기와 쓰기가 겹칠 때 `SQLITE_BUSY` 잠금 에러를 만날 수 있어서, 연결 직후 아래 PRAGMA 설정 정도는 기본으로 켜두는 편이 좋습니다.
+
+```sql
+PRAGMA journal_mode = WAL;
+PRAGMA synchronous = NORMAL;
+PRAGMA busy_timeout = 5000;
+PRAGMA foreign_keys = ON;
+```
+
+특히 `WAL(Write-Ahead Logging)` 모드를 켜두면 쓰기 작업이 진행 중일 때도 읽기 쿼리가 막히지 않고 동시에 처리되어 일반적인 소규모 웹 서버에서는 잠금 문제를 거의 체감하기 어렵습니다.
+
+## 과하게 쪼개지 않은 초기 테이블 예시
+
+개인 기록용 프로젝트에서는 처음부터 정규화를 잘게 쪼개 조인을 늘리기보다, 자주 읽는 경로 기준으로 테이블을 단순하게 잡는 편이 유지보수하기 수월했습니다.
 
 ```sql
 CREATE TABLE posts (
   id TEXT PRIMARY KEY,
-  title TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
   excerpt TEXT NOT NULL,
   body TEXT NOT NULL,
   published_at TEXT NOT NULL,
-  tags TEXT NOT NULL
+  tags TEXT NOT NULL DEFAULT '[]'
 );
 
 CREATE INDEX idx_posts_published_at ON posts(published_at DESC);
-CREATE INDEX idx_posts_slug ON posts(slug);
 ```
 
-## 쿼리 메모
+`UNIQUE` 제약이 걸린 `slug`는 자동으로 인덱스가 잡히므로, 목록 화면 정렬에 쓰이는 `published_at DESC` 인덱스 하나만 추가해 두면 최신 글 목록(`ORDER BY published_at DESC LIMIT 10`)과 상세 페이지 단건 조회 모두 테이블 풀스캔 없이 가볍게 처리됩니다. 태그 역시 별도 매핑 테이블로 나누기 전까지는 JSON 문자열 배열로 넣어두고 SQLite 내장 `json_each()`로 필터링해도 수천 건 규모에서는 차고 넘치는 속도가 나옵니다.
 
-- 최신 글: `ORDER BY published_at DESC LIMIT 8`
-- 태그 필터: `WHERE tags LIKE '%sqlite%'`
-
-> 간단한 블로그일수록 JSON 컬럼보다 문자열 배열을 먼저 고려해 보세요.
+나중에 정말 트래픽이 불어나 외부 관리형 DB로 옮겨야 할 날이 오더라도, 스키마가 단출하면 마이그레이션 스크립트 백 줄 안쪽으로 하루 만에 이관할 수 있으니 시작 단계에서는 가장 손이 덜 가는 선택지였습니다.
