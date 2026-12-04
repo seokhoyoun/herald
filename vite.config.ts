@@ -25,6 +25,9 @@ const basePath = process.env.BASE_PATH ?? "/";
 export default defineConfig(({ command, mode }): UserConfig => {
   return {
     base: basePath,
+    resolve: {
+      dedupe: ["@firebase/app", "@firebase/component", "@firebase/util"],
+    },
     plugins: [
       qwikCity({
         mdx: {
