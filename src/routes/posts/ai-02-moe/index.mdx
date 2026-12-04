@@ -10,6 +10,7 @@ accent: "aqua"
 ---
 
 import moeImage from "./moe.png";
+import denseVsMoeVram from "./dense-vs-moe-vram.svg";
 
 # 모델 크기는 키우면서 연산량은 아끼는 MoE 구조
 
@@ -36,6 +37,11 @@ import moeImage from "./moe.png";
 다만 그냥 두면 학습 초기에 조금 더 성능이 잘 나온 특정 전문가 두세 개로만 토큰이 몰리는 현상이 쉽게 벌어집니다. 선택받지 못한 나머지 전문가들은 영영 학습 기회를 얻지 못해 공간만 차지하는 죽은 파라미터가 되어버립니다. 그래서 실제 MoE 학습에서는 토큰이 여러 전문가에게 고르게 분산되도록 보조 손실(Auxiliary Load Balancing Loss)을 함께 걸어주는 작업이 꽤 중요하게 다뤄집니다.
 
 ## 빠르긴 한데 VRAM은 여전히 많이 먹는다
+
+<img
+  src={denseVsMoeVram}
+  alt="Dense 모델과 MoE 모델의 VRAM 적재 및 연산량 비교"
+/>
 
 MoE 모델을 직접 로컬이나 서버에 띄워보면 가장 먼저 체감하는 단점이 하나 있습니다. **연산량은 활성 파라미터 기준이지만, 메모리(VRAM)는 전체 파라미터 기준으로 먹는다**는 점입니다.
 

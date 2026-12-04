@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 275" width="100%">
+  <defs>
+    <marker id="arr-sql" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+    </marker>
+    <marker id="arr-read" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="275" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="34" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">SQLite WAL(Write-Ahead Logging) 모드: 읽기와 쓰기가 서로 막지 않는 구조</text>
+
+  <!-- App Process -->
+  <rect x="45" y="84" width="195" height="130" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" />
+  <text x="142" y="118" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" font-weight="700" fill="#0F172A">웹 서버 프로세스</text>
+  <text x="142" y="143" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#475569">별도 DB 데몬·소켓 없이</text>
+  <text x="142" y="162" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#475569">로컬 파일 직접 입출력</text>
+  <text x="142" y="190" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="600" fill="#0F766E">RTT = 0ms</text>
+
+  <!-- Read path -->
+  <line x1="240" y1="118" x2="352" y2="100" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-read)" />
+  <text x="296" y="96" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">동시 읽기 (블로킹 없음)</text>
+
+  <!-- Write path -->
+  <line x1="240" y1="180" x2="352" y2="196" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-sql)" />
+  <text x="296" y="212" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#B45309">순차 추가 기록 (Append)</text>
+
+  <!-- Main DB File -->
+  <rect x="360" y="64" width="215" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" />
+  <text x="467" y="94" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1E40AF">app.db (본체 파일)</text>
+  <text x="467" y="117" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#334155">테이블 · B-Tree 인덱스</text>
+
+  <!-- WAL File -->
+  <rect x="360" y="162" width="215" height="72" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" />
+  <text x="467" y="192" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">app.db-wal (변경 로그)</text>
+  <text x="467" y="215" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#475569">새 쓰기 트랜잭션 임시 적재</text>
+
+  <!-- Checkpoint arrow WAL -> Main DB -->
+  <path d="M 575 198 L 635 198 Q 650 198 650 183 L 650 115 Q 650 100 635 100 L 583 100" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-sql)" />
+  <rect x="665" y="122" width="120" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="725" y="145" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Checkpoint</text>
+  <text x="725" y="164" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#64748B">주기적으로 본체 병합</text>
+</svg>

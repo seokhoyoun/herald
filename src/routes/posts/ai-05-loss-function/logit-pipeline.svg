@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 265" width="100%">
+  <defs>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+    </marker>
+    <marker id="arr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="265" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="34" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">분류 손실 구현 시 자주 겪는 실수: Softmax 중복 적용 여부</text>
+
+  <!-- Wrong Pipeline -->
+  <rect x="35" y="54" width="750" height="86" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5" />
+  <text x="55" y="77" font-family="Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#BE123C">✗ 흔한 실수 — 모델 끝에 Softmax를 씌운 뒤 CrossEntropyLoss에 전달 (기울기 약화)</text>
+
+  <g transform="translate(55, 90)">
+    <rect x="0" y="0" width="165" height="36" rx="6" fill="#FFFFFF" stroke="#FDA4AF" />
+    <text x="82" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#0F172A">Linear 출력 (Logits)</text>
+    <line x1="165" y1="18" x2="215" y2="18" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-bad)" />
+
+    <rect x="222" y="0" width="165" height="36" rx="6" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.6" />
+    <text x="304" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#BE123C">Softmax() 중복!</text>
+    <line x1="387" y1="18" x2="437" y2="18" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-bad)" />
+
+    <rect x="444" y="0" width="265" height="36" rx="6" fill="#FFFFFF" stroke="#FDA4AF" />
+    <text x="576" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#881337">nn.CrossEntropyLoss (내부 LogSoftmax)</text>
+  </g>
+
+  <!-- Right Pipeline -->
+  <rect x="35" y="156" width="750" height="86" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6" />
+  <text x="55" y="179" font-family="Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">✓ 올바른 연결 — 날것의 Logit을 바로 손실 함수로 전달 (수치 안정성 확보)</text>
+
+  <g transform="translate(55, 192)">
+    <rect x="0" y="0" width="220" height="36" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+    <text x="110" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#0F172A">Linear 출력 (Raw Logits)</text>
+    <line x1="220" y1="18" x2="352" y2="18" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-ok)" />
+
+    <rect x="360" y="0" width="349" height="36" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.6" />
+    <text x="534" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0F766E">nn.CrossEntropyLoss / BCEWithLogitsLoss</text>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="100%">
+  <rect width="820" height="310" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="34" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">오차(e = y - ŷ) 크기에 따른 회귀 손실 함수 곡선 비교</text>
+
+  <!-- Plot Box -->
+  <rect x="50" y="54" width="460" height="226" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+
+  <!-- Grid lines -->
+  <line x1="90" y1="240" x2="470" y2="240" stroke="#94A3B8" stroke-width="1.5" />
+  <line x1="280" y1="74" x2="280" y2="255" stroke="#94A3B8" stroke-width="1.5" />
+  <line x1="90" y1="180" x2="470" y2="180" stroke="#F1F5F9" stroke-width="1" />
+  <line x1="90" y1="120" x2="470" y2="120" stroke="#F1F5F9" stroke-width="1" />
+
+  <!-- Axis labels -->
+  <text x="280" y="268" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#475569">0 (오차 없음)</text>
+  <text x="458" y="258" text-anchor="end" font-family="Pretendard, sans-serif" font-size="11.5" fill="#64748B">+오차 (e)</text>
+  <text x="102" y="258" text-anchor="start" font-family="Pretendard, sans-serif" font-size="11.5" fill="#64748B">-오차 (e)</text>
+  <text x="290" y="86" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="600" fill="#475569">Loss</text>
+
+  <!-- MSE Parabola: center (280, 240), at dx=+-150 -> y = 240 - 160 = 80 -->
+  <path d="M 130 80 Q 280 400 430 80" fill="none" stroke="#E11D48" stroke-width="2.6" />
+
+  <!-- MAE V-shape: center (280, 240), at dx=+-165 -> y = 240 - 125 = 115 -->
+  <path d="M 115 115 L 280 240 L 445 115" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-dasharray="6 4" />
+
+  <!-- Huber Loss: smooth near 0, linear outside -->
+  <path d="M 115 135 L 235 225 Q 280 255 325 225 L 445 135" fill="none" stroke="#0D9488" stroke-width="2.4" />
+
+  <!-- Legend & Notes Card -->
+  <rect x="530" y="54" width="250" height="226" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+
+  <line x1="550" y1="88" x2="582" y2="88" stroke="#E11D48" stroke-width="3" />
+  <text x="592" y="93" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#BE123C">MSE (제곱 오차)</text>
+  <text x="550" y="113" font-family="Pretendard, sans-serif" font-size="11.5" fill="#475569">큰 오차에서 급격히 치솟아 이상치에</text>
+  <text x="550" y="130" font-family="Pretendard, sans-serif" font-size="11.5" fill="#475569">민감하지만 0 부근 미분이 매끄러움</text>
+
+  <line x1="550" y1="158" x2="582" y2="158" stroke="#2563EB" stroke-width="2.6" stroke-dasharray="6 4" />
+  <text x="592" y="163" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">MAE (절댓값 오차)</text>
+  <text x="550" y="183" font-family="Pretendard, sans-serif" font-size="11.5" fill="#475569">이상치에 덜 흔들리나 0 지점에서</text>
+  <text x="550" y="200" font-family="Pretendard, sans-serif" font-size="11.5" fill="#475569">기울기가 꺾여 막바지 진동 가능</text>
+
+  <line x1="550" y1="228" x2="582" y2="228" stroke="#0D9488" stroke-width="2.6" />
+  <text x="592" y="233" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#0F766E">Huber (Smooth L1)</text>
+  <text x="550" y="253" font-family="Pretendard, sans-serif" font-size="11.5" fill="#475569">0 근처는 곡선, 바깥은 직선으로 절충</text>
+</svg>

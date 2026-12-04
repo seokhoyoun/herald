@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="100%">
+  <rect width="820" height="290" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+
+  <text x="410" y="36" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Dense 모델 vs MoE 모델 (47B 규모 예시: 메모리와 실제 연산량 비교)</text>
+
+  <!-- Left Card: Dense -->
+  <rect x="40" y="60" width="350" height="200" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="215" y="88" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Dense 모델 (47B 전체 활성)</text>
+  <text x="215" y="109" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12" fill="#64748B">매 토큰마다 모든 가중치가 연산에 참여</text>
+
+  <!-- 8 active blocks -->
+  <g transform="translate(65, 126)">
+    <rect x="0" y="0" width="68" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="34" y="23" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">활성</text>
+    <rect x="78" y="0" width="68" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="112" y="23" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">활성</text>
+    <rect x="156" y="0" width="68" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="190" y="23" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">활성</text>
+    <rect x="234" y="0" width="68" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="268" y="23" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">활성</text>
+
+    <rect x="0" y="44" width="68" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="34" y="67" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">활성</text>
+    <rect x="78" y="44" width="68" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="112" y="67" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">활성</text>
+    <rect x="156" y="44" width="68" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="190" y="67" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">활성</text>
+    <rect x="234" y="44" width="68" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="268" y="67" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="600" fill="#1E40AF">활성</text>
+  </g>
+
+  <text x="215" y="238" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="600" fill="#334155">VRAM 적재: 47B  |  토큰당 연산: 47B (느림)</text>
+
+  <!-- Right Card: MoE -->
+  <rect x="430" y="60" width="350" height="200" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8" />
+  <text x="605" y="88" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#0F172A">MoE 모델 (전체 47B / 활성 13B)</text>
+  <text x="605" y="109" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12" fill="#0F766E">라우터가 고른 Top-2 전문가만 연산 수행</text>
+
+  <g transform="translate(455, 126)">
+    <rect x="0" y="0" width="68" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="34" y="23" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#94A3B8">대기 (VRAM)</text>
+    <rect x="78" y="0" width="68" height="36" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+    <text x="112" y="23" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="700" fill="#0F766E">Expert 2 ✓</text>
+    <rect x="156" y="0" width="68" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="190" y="23" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#94A3B8">대기 (VRAM)</text>
+    <rect x="234" y="0" width="68" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="268" y="23" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#94A3B8">대기 (VRAM)</text>
+
+    <rect x="0" y="44" width="68" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="34" y="67" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#94A3B8">대기 (VRAM)</text>
+    <rect x="78" y="44" width="68" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="112" y="67" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#94A3B8">대기 (VRAM)</text>
+    <rect x="156" y="44" width="68" height="36" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+    <text x="190" y="67" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="700" fill="#0F766E">Expert 7 ✓</text>
+    <rect x="234" y="44" width="68" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="268" y="67" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#94A3B8">대기 (VRAM)</text>
+  </g>
+
+  <text x="605" y="238" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">VRAM 적재: 47B 동일  |  토큰당 연산: 13B (빠름)</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="100%">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="320" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="34" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">순차 처리(RNN)와 병렬 어텐션(Transformer) 연산 방식 비교</text>
+
+  <!-- Top: RNN Sequential -->
+  <rect x="35" y="54" width="750" height="112" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="55" y="79" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#475569">RNN / LSTM — 앞 토큰 계산이 끝나야 다음 단계 진행 (GPU 병렬화 불가)</text>
+
+  <g transform="translate(65, 96)">
+    <rect x="0" y="0" width="120" height="46" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" />
+    <text x="60" y="21" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">t₁: "그 동물은"</text>
+    <text x="60" y="38" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">h₁ 생성</text>
+
+    <line x1="120" y1="23" x2="178" y2="23" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr-slate)" />
+    <text x="149" y="15" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10.5" fill="#94A3B8">대기</text>
+
+    <rect x="185" y="0" width="120" height="46" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" />
+    <text x="245" y="21" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">t₂: "길을"</text>
+    <text x="245" y="38" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">h₂ 생성</text>
+
+    <line x1="305" y1="23" x2="363" y2="23" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr-slate)" />
+    <text x="334" y="15" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10.5" fill="#94A3B8">대기</text>
+
+    <rect x="370" y="0" width="120" height="46" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" />
+    <text x="430" y="21" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">t₃: "건너지"</text>
+    <text x="430" y="38" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">h₃ 생성</text>
+
+    <line x1="490" y1="23" x2="548" y2="23" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr-slate)" />
+    <text x="519" y="15" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10.5" fill="#E11D48">정보 희석</text>
+
+    <rect x="555" y="0" width="130" height="46" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" />
+    <text x="620" y="21" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">t₄: "그것이..."</text>
+    <text x="620" y="38" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">h₄ 생성</text>
+  </g>
+
+  <!-- Bottom: Transformer Parallel -->
+  <rect x="35" y="182" width="750" height="118" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8" />
+  <text x="55" y="207" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#0F766E">Transformer — 위치 인코딩 결합 후 모든 토큰 쌍의 연관도를 행렬 곱 한 번에 병렬 계산</text>
+
+  <g transform="translate(65, 220)">
+    <rect x="0" y="0" width="685" height="30" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.4" />
+    <text x="342" y="20" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="700" fill="#0F766E">Self-Attention 행렬 연산 (QKᵀ / √dₖ) — 전체 문맥 동시 참조</text>
+
+    <line x1="60" y1="44" x2="60" y2="32" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)" />
+    <line x1="245" y1="44" x2="245" y2="32" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)" />
+    <line x1="430" y1="44" x2="430" y2="32" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)" />
+    <line x1="620" y1="44" x2="620" y2="32" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)" />
+
+    <text x="60" y="62" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="600" fill="#0F172A">"그 동물은" + 위치₁</text>
+    <text x="245" y="62" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="600" fill="#0F172A">"길을" + 위치₂</text>
+    <text x="430" y="62" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="600" fill="#0F172A">"건너지" + 위치₃</text>
+    <text x="620" y="62" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="700" fill="#0F766E">"그것이" ↔ "동물은"(0.78)</text>
+  </g>
+</svg>

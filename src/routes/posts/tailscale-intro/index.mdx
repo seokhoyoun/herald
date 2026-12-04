@@ -9,6 +9,8 @@ category: "Infra"
 accent: "lime"
 ---
 
+import tailnetMesh from "./tailnet-mesh.svg";
+
 # 포트포워딩 없이 집 서버와 노트북 묶기 (Tailscale 사용기)
 
 집에 켜둔 데스크톱이나 미니 PC에 개발 서버를 띄워두고 밖에서 카페 와이파이로 붙으려 하면 네트워크 설정부터 손이 많이 갑니다. 공유기 관리자 페이지에 들어가 포트포워딩을 열고, 집 공인 IP가 바뀔까 봐 DDNS를 붙이고, 괜히 SSH 포트나 개발용 포트를 외부 인터넷에 그대로 열어두기가 찝찝해 방화벽 규칙까지 매만지게 됩니다.
@@ -16,6 +18,8 @@ accent: "lime"
 이 과정을 거의 통째로 건너뛰게 해준 도구가 **Tailscale**이었습니다. 한 번 깔아두고 나니 개인 인프라를 구성하는 습관 자체가 꽤 많이 바뀌었습니다.
 
 ## 공유기를 안 건드려도 되는 사설망
+
+<img src={tailnetMesh} alt="Tailnet 사설 메시 네트워크 연결 구성도" />
 
 Tailscale은 내부적으로 WireGuard 프로토콜을 쓰지만, 원래 WireGuard를 직접 구성할 때 해야 하는 키 교환이나 피어 IP 등록, NAT 통과(NAT Traversal) 작업을 알아서 처리해 줍니다. 각 장비에 클라이언트를 설치하고 같은 Google이나 GitHub 계정으로 로그인하기만 하면 `100.x.y.z` 대역의 고정 사설 IP가 하나씩 부여되면서 같은 내부망(**Tailnet**)에 들어옵니다.
 

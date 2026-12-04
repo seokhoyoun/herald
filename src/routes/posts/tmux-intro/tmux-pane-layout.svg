@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="100%">
+  <rect width="820" height="300" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.8" />
+
+  <!-- Top Terminal Titlebar -->
+  <rect x="0" y="0" width="820" height="34" rx="14" fill="#1E293B" />
+  <rect x="0" y="18" width="820" height="16" fill="#1E293B" />
+  <circle cx="22" cy="17" r="5.5" fill="#EF4444" />
+  <circle cx="40" cy="17" r="5.5" fill="#F59E0B" />
+  <circle cx="58" cy="17" r="5.5" fill="#10B981" />
+  <text x="410" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#94A3B8">tmux session: blog — 3-pane 개발 레이아웃 예시</text>
+
+  <!-- Left Main Pane -->
+  <rect x="16" y="46" width="445" height="214" rx="6" fill="#0B1120" stroke="#0D9488" stroke-width="1.6" />
+  <text x="32" y="70" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#5EEAD4">Pane 0 (좌측 메인: 에디터 · 명령 실행)</text>
+  <text x="32" y="98" font-family="Consolas, monospace" font-size="12" fill="#E2E8F0">$ git status -sb</text>
+  <text x="32" y="118" font-family="Consolas, monospace" font-size="12" fill="#94A3B8">## main...origin/main</text>
+  <text x="32" y="146" font-family="Consolas, monospace" font-size="12" fill="#E2E8F0">$ nvim src/routes/index.tsx</text>
+  <text x="32" y="242" font-family="Pretendard, sans-serif" font-size="11.5" fill="#64748B">좌우 분할: Ctrl+b %</text>
+
+  <!-- Top-Right Pane -->
+  <rect x="473" y="46" width="331" height="101" rx="6" fill="#0B1120" stroke="#334155" stroke-width="1.4" />
+  <text x="489" y="70" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#93C5FD">Pane 1 (우상단: 데브 서버 상주)</text>
+  <text x="489" y="95" font-family="Consolas, monospace" font-size="11.5" fill="#E2E8F0">$ npm run dev</text>
+  <text x="489" y="115" font-family="Consolas, monospace" font-size="11.5" fill="#34D399">➜ Local: http://localhost:5173/</text>
+  <text x="489" y="135" font-family="Pretendard, sans-serif" font-size="11" fill="#64748B">상하 분할: Ctrl+b "</text>
+
+  <!-- Bottom-Right Pane -->
+  <rect x="473" y="159" width="331" height="101" rx="6" fill="#0B1120" stroke="#334155" stroke-width="1.4" />
+  <text x="489" y="183" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#FCD34D">Pane 2 (우하단: 실시간 로그 확인)</text>
+  <text x="489" y="208" font-family="Consolas, monospace" font-size="11.5" fill="#E2E8F0">$ journalctl -u herald -f</text>
+  <text x="489" y="228" font-family="Consolas, monospace" font-size="11.5" fill="#94A3B8">10:02:14 [info] worker healthy</text>
+
+  <!-- tmux bottom green status bar -->
+  <rect x="16" y="268" width="788" height="20" rx="4" fill="#065F46" />
+  <text x="26" y="282" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#ECFDF5">[blog] 0:dev*  1:deploy-</text>
+  <text x="792" y="282" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#A7F3D0">Detach: Ctrl+b d</text>
+</svg>

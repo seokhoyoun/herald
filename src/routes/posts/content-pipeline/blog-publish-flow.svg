@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="100%">
+  <defs>
+    <marker id="arr-pub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="220" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="36" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">1인 기술 블로그 포스트 작성 및 정적 배포 흐름</text>
+
+  <g transform="translate(38, 68)">
+    <rect x="0" y="0" width="160" height="86" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+    <text x="80" y="32" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">1. 초안 작성</text>
+    <text x="80" y="55" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#64748B">posts/*/index.mdx</text>
+    <text x="80" y="73" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#64748B">서식 고민 없이 끝까지 기록</text>
+
+    <line x1="160" y1="43" x2="190" y2="43" stroke="#E11D48" stroke-width="2" marker-end="url(#arr-pub)" />
+
+    <rect x="196" y="0" width="160" height="86" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+    <text x="276" y="32" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">2. 퇴고 · 메타데이터</text>
+    <text x="276" y="55" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" fill="#64748B">군더더기 문장 삭제</text>
+    <text x="276" y="73" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">title · excerpt · tags</text>
+
+    <line x1="356" y1="43" x2="386" y2="43" stroke="#E11D48" stroke-width="2" marker-end="url(#arr-pub)" />
+
+    <rect x="392" y="0" width="160" height="86" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" />
+    <text x="472" y="32" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#BE123C">3. 로컬 SSG 확인</text>
+    <text x="472" y="55" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="600" fill="#9F1239">npm run build</text>
+    <text x="472" y="73" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#881337">이미지·수식·링크 점검</text>
+
+    <line x1="552" y1="43" x2="582" y2="43" stroke="#E11D48" stroke-width="2" marker-end="url(#arr-pub)" />
+
+    <rect x="588" y="0" width="156" height="86" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
+    <text x="666" y="32" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">4. 자동 배포</text>
+    <text x="666" y="55" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#334155">git push main</text>
+    <text x="666" y="73" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" fill="#64748B">GitHub Pages 반영</text>
+  </g>
+</svg>

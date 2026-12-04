@@ -9,6 +9,9 @@ category: "AI"
 accent: "aqua"
 ---
 
+import embeddingSpace from "./embedding-space.svg";
+import ragPipeline from "./rag-pipeline.svg";
+
 # 마크다운 노트가 많아질 때 grep 대신 벡터 검색을 붙이는 이유
 
 개인 기술 노트를 정리할 때 가장 만만한 방법은 주제별로 폴더를 나누고 마크다운(`.md`) 파일을 쌓아두는 방식입니다.
@@ -51,6 +54,8 @@ LLM은 내가 로컬에 적어둔 개인 문서나 사내 위키 내용을 알�
 
 ### 2. 임베딩(Embedding) — 의미를 좌표로 바꾸기
 
+<img src={embeddingSpace} alt="임베딩 벡터 공간에서의 의미 유사도 예시" />
+
 잘라낸 청크 텍스트를 `text-embedding-3-small`이나 오픈소스 `BGE-M3` 같은 **임베딩 모델**에 통과시키면 `1024`개 혹은 `1536`개의 실수로 이루어진 배열(벡터)이 나옵니다.
 
 ```text
@@ -66,6 +71,8 @@ LLM은 내가 로컬에 적어둔 개인 문서나 사내 위키 내용을 알�
 청크별 원문과 임베딩 벡터를 짝지어 저장해 두고, 질문 벡터가 들어왔을 때 가장 가까운 상위 $k$개의 청크를 빠르게 뽑아주는 저장소가 **벡터 DB**입니다. Qdrant나 Chroma 같은 전용 엔진을 쓰기도 하지만, 개인 프로젝트나 중소 규모 서비스에서는 기존에 쓰던 PostgreSQL에 `pgvector` 확장을 얹거나 SQLite에 `sqlite-vec`을 붙이는 것만으로도 충분히 밀리초 단위로 검색이 돌아갑니다.
 
 ## 색인과 질의가 돌아가는 순서
+
+<img src={ragPipeline} alt="Vector RAG 색인 및 질의 파이프라인 흐름도" />
 
 전체 파이프라인은 문서를 넣어두는 **색인(Indexing)** 단계와 실제 **질문(Query)** 단계로 나뉩니다.
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="100%">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="300" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+
+  <text x="410" y="36" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">순전파(Forward) 예측과 역전파(Backward) 파라미터 갱신 흐름</text>
+
+  <!-- Forward label -->
+  <text x="410" y="68" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12" font-weight="600" fill="#2563EB">① 순전파 (Forward Pass): 입력에서 예측값 계산</text>
+
+  <!-- Box 1: Input -->
+  <rect x="40" y="92" width="140" height="76" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+  <text x="110" y="124" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#0F172A">입력 데이터 (x)</text>
+  <text x="110" y="147" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12" fill="#64748B">평수, 연식 등 수치</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="180" y1="130" x2="232" y2="130" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <!-- Box 2: Parameters -->
+  <rect x="240" y="84" width="175" height="92" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+  <text x="327" y="116" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#1E40AF">파라미터 연산</text>
+  <text x="327" y="139" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#1D4ED8">y = Wx + b</text>
+  <text x="327" y="160" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="11.5" fill="#475569">가중치(W) · 편향(b)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="415" y1="130" x2="467" y2="130" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <!-- Box 3: Prediction -->
+  <rect x="475" y="92" width="135" height="76" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+  <text x="542" y="124" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#0F172A">예측 출력 (ŷ)</text>
+  <text x="542" y="147" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12" fill="#64748B">현재 가중치 결과</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="610" y1="130" x2="652" y2="130" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <!-- Box 4: Loss -->
+  <rect x="660" y="92" width="120" height="76" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8" />
+  <text x="720" y="124" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#BE123C">오차 (Loss)</text>
+  <text x="720" y="147" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12" fill="#9F1239">정답과의 차이</text>
+
+  <!-- Backward curve from Loss back to Parameters -->
+  <path d="M 720 168 L 720 228 Q 720 242 706 242 L 341 242 Q 327 242 327 228 L 327 184" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-rose)" />
+
+  <rect x="415" y="224" width="245" height="34" rx="17" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.2" />
+  <text x="537" y="246" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12" font-weight="700" fill="#BE123C">② 역전파 (Backprop): 기울기로 W, b 미세 수정</text>
+</svg>

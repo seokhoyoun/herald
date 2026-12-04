@@ -9,6 +9,9 @@ category: "AI"
 accent: "aqua"
 ---
 
+import mseVsMaeCurve from "./mse-vs-mae-curve.svg";
+import logitPipeline from "./logit-pipeline.svg";
+
 # 회귀와 분류에서 손실 함수 고를 때 보는 기준들
 
 모델 아키텍처와 데이터를 똑같이 두고도 손실 함수(Loss Function)를 무엇으로 잡느냐에 따라 수렴하는 모델의 성질이 꽤 달라집니다. 옵티마이저는 그저 손실 함수가 내놓는 스칼라 값을 줄이는 방향으로만 가중치를 밀어줄 뿐이라, 결국 손실 함수는 모델에게 "무엇을 더 큰 실수로 간주할지" 알려주는 기준표 역할을 합니다.
@@ -16,6 +19,8 @@ accent: "aqua"
 자주 쓰이는 손실 함수 몇 가지와 실제로 코드를 짤 때 종종 헷갈렸던 지점들을 묶어 정리해 두었습니다.
 
 ## 연속값을 예측할 때: MSE vs MAE
+
+<img src={mseVsMaeCurve} alt="MSE, MAE, Huber 회귀 손실 곡선 비교" />
 
 온도나 가격, 좌표처럼 연속적인 실수를 맞추는 회귀(Regression) 문제에서는 보통 **MSE(Mean Squared Error)** 와 **MAE(Mean Absolute Error)** 를 먼저 두고 고민하게 됩니다.
 
@@ -28,6 +33,11 @@ MSE는 오차를 제곱해서 평균을 내기 때문에, 조금 틀렸을 때�
 분류 문제에서는 거의 예외 없이 **Cross Entropy** 계열을 씁니다. 단순히 1등으로 찍은 클래스가 맞았는지만 보는 게 아니라, 정답 클래스에 얼마나 높은 확률을 실어주었는지까지 함께 반영하기 때문입니다. 정답 확률을 `0.9`로 맞춘 경우보다 `0.51`로 간신히 맞춘 경우에 더 큰 손실을 주고, `0.01`처럼 확신에 차서 틀렸을 때는 로그 함수 특성상 아주 매서운 패널티를 부과합니다.
 
 PyTorch 등으로 직접 학습 루프를 짤 때 가장 흔하게 밟는 지뢰가 **입력값 스케일 중복 적용**입니다.
+
+<img
+  src={logitPipeline}
+  alt="CrossEntropyLoss에 Softmax 중복 적용 시 주의사항"
+/>
 
 - 다중 분류에서 쓰는 `nn.CrossEntropyLoss`는 내부에 이미 `LogSoftmax`가 포함되어 있어서 모델 마지막 층의 날것 출력(**Logit**)을 그대로 넣어야 합니다. 모델 끝에 습관처럼 `Softmax`를 한 번 더 씌워서 넘기면 기울기가 눌려 학습이 기어가듯 느려집니다.
 - 이진 분류 역시 `Sigmoid + BCELoss`를 따로 쓰기보다 수치적으로 훨씬 안정적인 `BCEWithLogitsLoss`에 로짓을 바로 넣는 편이 `NaN` 발생을 막는 데 유리합니다.

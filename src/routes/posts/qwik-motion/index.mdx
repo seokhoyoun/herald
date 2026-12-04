@@ -9,6 +9,8 @@ category: "Dev"
 accent: "aqua"
 ---
 
+import hydrationVsResumability from "./hydration-vs-resumability.svg";
+
 # Qwik에서 이벤트 핸들러를 $()로 나눌 때 신경 쓰는 것들
 
 이 블로그를 만들면서 React나 Next.js 대신 **Qwik**을 써본 가장 큰 이유는 정적 콘텐츠 위주의 사이트에서 초기 자바스크립트 번들을 거의 `0`에 가깝게 줄여보고 싶었기 때문입니다.
@@ -16,6 +18,11 @@ accent: "aqua"
 일반적인 SPA 프레임워크는 서버에서 HTML을 그려 내려보내더라도, 브라우저가 페이지를 받아든 직후 모든 컴포넌트 트리를 다시 실행해 이벤트 리스너를 붙이는 하이드레이션(Hydration) 과정을 거칩니다. 글만 읽고 뒤로 나갈 방문자에게도 댓글창이나 검색 필터의 자바스크립트를 일단 다 내려받게 하는 셈입니다.
 
 ## 클릭하기 전까지는 코드도 내려받지 않는다
+
+<img
+  src={hydrationVsResumability}
+  alt="일반 하이드레이션과 Qwik Resumability 초기 로딩 비교"
+/>
 
 Qwik은 하이드레이션 대신 **Resumability**라는 접근을 택합니다. 함수 뒤에 달러 기호(`$`)가 붙는 모든 지점(`component$`, `onClick$`, `useComputed$` 등)을 빌드 시점에 별도의 작은 자바스크립트 청크(**QRL**)로 쪼개 놓습니다.
 

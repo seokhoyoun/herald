@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="100%">
+  <rect width="820" height="300" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="34" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">공유기 인바운드 포트 개방 없이 묶이는 Tailnet 사설 메시 네트워크</text>
+
+  <!-- Center Tailnet Overlay -->
+  <rect x="75" y="62" width="670" height="198" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" stroke-dasharray="7 4" />
+  <text x="410" y="88" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" font-weight="700" fill="#047857">Tailnet (WireGuard 암호화 사설망 · 100.x.y.z / MagicDNS)</text>
+
+  <!-- Node 1: Home PC -->
+  <rect x="105" y="116" width="175" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+  <text x="192" y="143" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">집 개발 서버 (NAT 뒤)</text>
+  <text x="192" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#059669">home-dev (100.101.12.4)</text>
+  <text x="192" y="188" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" fill="#64748B">공유기 포트포워딩 0개</text>
+
+  <!-- Node 2: Laptop -->
+  <rect x="322" y="116" width="175" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+  <text x="409" y="143" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">외부 카페 노트북</text>
+  <text x="409" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#059669">laptop (100.101.48.9)</text>
+  <text x="409" y="188" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" fill="#64748B">Tailscale SSH로 바로 접속</text>
+
+  <!-- Node 3: Cloud VM / Mobile -->
+  <rect x="540" y="116" width="175" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+  <text x="627" y="143" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">클라우드 VM / 모바일</text>
+  <text x="627" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#059669">oci-vm (100.101.82.1)</text>
+  <text x="627" y="188" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" fill="#64748B">퍼블릭 22번 포트 차단 가능</text>
+
+  <!-- Direct P2P links -->
+  <line x1="280" y1="164" x2="322" y2="164" stroke="#059669" stroke-width="2.5" />
+  <line x1="497" y1="164" x2="540" y2="164" stroke="#059669" stroke-width="2.5" />
+  <path d="M 192 212 Q 410 250 627 212" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3" />
+
+  <text x="410" y="282" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#475569">같은 계정(SSO) 인증 장비끼리만 암호화 터널 형성 — 외부 인터넷에서는 포트 스캔 불가</text>
+</svg>

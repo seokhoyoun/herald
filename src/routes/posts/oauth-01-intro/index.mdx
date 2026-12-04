@@ -10,6 +10,7 @@ accent: "aqua"
 ---
 
 import oauthArchitecture from "./oauth-intro-arc.png";
+import passwordVsToken from "./password-vs-token.svg";
 
 # 비밀번호를 안 넘기고도 연동이 되는 이유, OAuth 정리
 
@@ -28,6 +29,11 @@ import oauthArchitecture from "./oauth-intro-arc.png";
 우선 새로 가입한 작은 서비스가 내 구글 비밀번호를 평문이나 복호화 가능한 형태로 쥐고 있어야 합니다. 그 서비스가 털리면 내 메일함과 드라이브까지 통째로 뚫립니다. 권한 범위를 제한할 방법도 없습니다. 나는 달력 일정만 읽기 전용으로 보여주고 싶은데, 비밀번호를 넘기는 순간 메일 삭제나 계정 설정 변경까지 가능한 마스터키를 통째로 건네주는 셈이 됩니다. 나중에 그 앱과의 연결만 끊고 싶어도 방법이 없어서 결국 구글 비밀번호 자체를 바꿔야 하고, 그러면 멀쩡히 쓰던 다른 연동까지 다 같이 끊어집니다.
 
 ## 마스터키 대신 출입증(Token)만 발급하기
+
+<img
+  src={passwordVsToken}
+  alt="비밀번호 공유 방식과 OAuth 스코프 토큰 방식 비교"
+/>
 
 **OAuth(Open Authorization)** 는 이 문제를 호텔 카드키와 비슷한 발상으로 풀어냅니다. 외부 앱에 내 비밀번호를 알려주는 대신, 구글이나 GitHub 같은 계정 제공자(Authorization Server) 페이지로 잠시 이동해 내가 직접 로그인하고 "이 앱이 내 이메일과 캘린더 읽기 권한만 쓰도록 허용할까요?"라는 동의 화면에서 승인만 눌러줍니다.
 

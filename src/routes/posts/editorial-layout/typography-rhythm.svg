@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 285" width="100%">
+  <rect width="820" height="285" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="34" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">본문 폭 제한(68ch)과 소제목 비대칭 여백으로 만드는 읽기 리듬</text>
+
+  <!-- Left: Overly wide & symmetric -->
+  <rect x="35" y="56" width="360" height="202" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="215" y="82" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" font-weight="700" fill="#64748B">✗ 지나치게 넓은 줄 길이 + 대칭 여백</text>
+
+  <g transform="translate(55, 98)">
+    <rect x="0" y="0" width="320" height="8" rx="4" fill="#CBD5E1" />
+    <rect x="0" y="14" width="320" height="8" rx="4" fill="#CBD5E1" />
+    <rect x="0" y="28" width="260" height="8" rx="4" fill="#CBD5E1" />
+
+    <!-- Symmetric heading -->
+    <rect x="0" y="56" width="140" height="13" rx="4" fill="#64748B" />
+    <text x="255" y="52" font-family="Pretendard, sans-serif" font-size="10.5" fill="#E11D48">위아래 간격 동일</text>
+    <text x="255" y="67" font-family="Pretendard, sans-serif" font-size="10.5" fill="#E11D48">(소속 문단 모호)</text>
+
+    <rect x="0" y="89" width="320" height="8" rx="4" fill="#CBD5E1" />
+    <rect x="0" y="103" width="320" height="8" rx="4" fill="#CBD5E1" />
+    <rect x="0" y="117" width="290" height="8" rx="4" fill="#CBD5E1" />
+  </g>
+
+  <!-- Right: Comfortable measure & asymmetric -->
+  <rect x="425" y="56" width="360" height="202" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.7" />
+  <text x="605" y="82" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" font-weight="700" fill="#B45309">✓ 적정 폭(38~50자) + 위는 넓고 아래는 좁게</text>
+
+  <g transform="translate(475, 98)">
+    <rect x="0" y="0" width="215" height="8" rx="4" fill="#94A3B8" />
+    <rect x="0" y="16" width="215" height="8" rx="4" fill="#94A3B8" />
+    <rect x="0" y="32" width="165" height="8" rx="4" fill="#94A3B8" />
+
+    <!-- Wide top margin indicator -->
+    <rect x="225" y="42" width="75" height="26" rx="4" fill="#FEF3C7" />
+    <text x="262" y="59" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10.5" font-weight="700" fill="#B45309">넓은 위 여백</text>
+
+    <!-- Heading closely tied to next paragraph -->
+    <rect x="0" y="72" width="135" height="14" rx="4" fill="#0F172A" />
+
+    <rect x="0" y="96" width="215" height="8" rx="4" fill="#94A3B8" />
+    <rect x="0" y="112" width="215" height="8" rx="4" fill="#94A3B8" />
+    <rect x="0" y="128" width="180" height="8" rx="4" fill="#94A3B8" />
+  </g>
+</svg>

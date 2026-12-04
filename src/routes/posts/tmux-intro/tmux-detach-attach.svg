@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="100%">
+  <defs>
+    <marker id="arr-tmux" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+    </marker>
+  </defs>
+
+  <rect width="820" height="270" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="34" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">SSH 연결이 끊겨도 서버 백그라운드에서 유지되는 tmux 세션</text>
+
+  <!-- Laptop Side -->
+  <rect x="45" y="68" width="220" height="164" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+  <text x="155" y="96" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" font-weight="700" fill="#0F172A">내 노트북 터미널</text>
+
+  <rect x="65" y="114" width="180" height="44" rx="7" fill="#FFF1F2" stroke="#FDA4AF" />
+  <text x="155" y="141" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="600" fill="#BE123C">① 와이파이 이동 · SSH 끊김</text>
+
+  <rect x="65" y="170" width="180" height="44" rx="7" fill="#F0FDFA" stroke="#5EEAD4" />
+  <text x="155" y="197" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0F766E">② tmux attach -t blog</text>
+
+  <!-- Broken SSH arrow -->
+  <line x1="265" y1="136" x2="430" y2="136" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="348" y="126" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#BE123C">연결 단절 (프로세스 영향 없음)</text>
+
+  <!-- Reattach SSH arrow -->
+  <line x1="265" y1="192" x2="430" y2="192" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arr-tmux)" />
+  <text x="348" y="182" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#0F766E">작업 화면 그대로 재연결</text>
+
+  <!-- Remote Server Side -->
+  <rect x="440" y="60" width="335" height="180" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.8" />
+  <text x="607" y="88" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">원격 리눅스 서버 (tmux server 상주)</text>
+
+  <rect x="462" y="104" width="291" height="116" rx="8" fill="#1E293B" stroke="#0D9488" stroke-width="1.6" />
+  <text x="480" y="128" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#5EEAD4">[session: blog] — 계속 실행 중</text>
+  <text x="480" y="154" font-family="Consolas, monospace" font-size="11.5" fill="#E2E8F0">$ npm run build          (진행 유지)</text>
+  <text x="480" y="177" font-family="Consolas, monospace" font-size="11.5" fill="#94A3B8">$ journalctl -f          (로그 유지)</text>
+  <text x="480" y="200" font-family="Consolas, monospace" font-size="11.5" fill="#94A3B8">$ node migrate.mjs       (중단 없음)</text>
+</svg>

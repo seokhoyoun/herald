@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 275" width="100%">
+  <rect width="820" height="275" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="410" y="34" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" fill="#0F172A">기존 SPA 하이드레이션과 Qwik Resumability 초기 로딩 비교</text>
+
+  <!-- Top: Hydration -->
+  <rect x="35" y="54" width="750" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="55" y="78" font-family="Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#64748B">일반 하이드레이션 — 첫 화면 진입 직후 전체 컴포넌트 JS 다운로드 및 재실행</text>
+
+  <g transform="translate(55, 92)">
+    <rect x="0" y="0" width="140" height="38" rx="6" fill="#E2E8F0" />
+    <text x="70" y="24" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="600" fill="#1E293B">1. SSR HTML 수신</text>
+
+    <rect x="148" y="0" width="275" height="38" rx="6" fill="#FEE2E2" stroke="#F87171" />
+    <text x="285" y="24" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="600" fill="#991B1B">2. 전체 페이지 JS 번들 다운로드</text>
+
+    <rect x="431" y="0" width="278" height="38" rx="6" fill="#FEF3C7" stroke="#FBBF24" />
+    <text x="570" y="24" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="600" fill="#92400E">3. 트리 전체 실행 후 이벤트 연결 완료</text>
+  </g>
+
+  <!-- Bottom: Qwik Resumability -->
+  <rect x="35" y="162" width="750" height="92" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8" />
+  <text x="55" y="186" font-family="Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">Qwik Resumability — 첫 진입엔 HTML만 표시하고, 클릭 순간 해당 $() 청크만 지연 로드</text>
+
+  <g transform="translate(55, 200)">
+    <rect x="0" y="0" width="165" height="38" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+    <text x="82" y="24" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="700" fill="#0F766E">1. HTML 수신 (즉시 완료)</text>
+
+    <rect x="175" y="0" width="280" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="5 3" />
+    <text x="315" y="24" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#64748B">읽기만 할 때는 추가 JS 실행 0 바이트</text>
+
+    <rect x="465" y="0" width="244" height="38" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+    <text x="587" y="24" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">클릭 시 해당 QRL 조각만 로드</text>
+  </g>
+</svg>
