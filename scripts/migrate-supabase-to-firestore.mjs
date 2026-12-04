@@ -58,31 +58,6 @@ export const transformCommentRow = (row, TimestampClass) => {
   };
 };
 
-export const transformWorkoutRow = (row, TimestampClass) => {
-  const id = typeof row.id === "string" ? row.id.trim() : "";
-  const title = typeof row.title === "string" ? row.title : "";
-  const content = typeof row.content === "string" ? row.content : "";
-  const workoutDate =
-    typeof row.workout_date === "string" ? row.workout_date.trim() : "";
-  if (!id || !title.trim() || !content.trim() || !workoutDate) {
-    return null;
-  }
-  return {
-    id,
-    data: {
-      author_id: typeof row.author_id === "string" ? row.author_id : "",
-      title,
-      content,
-      workout_date: workoutDate,
-      created_at: parseTimestamp(row.created_at, TimestampClass),
-      updated_at: parseTimestamp(
-        row.updated_at ?? row.created_at,
-        TimestampClass,
-      ),
-    },
-  };
-};
-
 const fetchSupabaseTable = async (baseUrl, apiKey, table) => {
   const rows = [];
   let offset = 0;
@@ -184,7 +159,6 @@ const main = async () => {
   const jobs = [
     { table: "blog_daily_views", transform: transformDailyViewRow },
     { table: "post_comments", transform: transformCommentRow },
-    { table: "workout_logs", transform: transformWorkoutRow },
   ];
 
   for (const job of jobs) {

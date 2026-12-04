@@ -35,7 +35,7 @@ const toLastMod = (value: string) => {
 
 export const onGet: RequestHandler = ({ headers, send, url }) => {
   const basePath = normalizeBasePath(import.meta.env.BASE_URL ?? "/");
-  const staticPages = ["", "about", "essays", "notes", "workouts"];
+  const staticPages = ["", "about", "essays", "notes"];
   const postPages = getPostList().map((post) => ({
     path: `posts/${post.slug}`,
     lastmod: toLastMod(post.date),

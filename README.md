@@ -1,7 +1,7 @@
 # Herald
 
 Herald는 Qwik 기반 개인 기록 블로그입니다.  
-기술 글(MDX), 댓글, 방문자 집계, 운동일지 같은 개인 데이터 기록 기능을 Firebase(Auth + Firestore)와 함께 운영합니다.
+기술 글(MDX), 댓글, 방문자 집계 기능을 Firebase(Auth + Firestore)와 함께 운영합니다.
 
 ## 핵심 기능
 
@@ -10,7 +10,6 @@ Herald는 Qwik 기반 개인 기록 블로그입니다.
 - Firebase Auth(Google OAuth 팝업) 로그인
 - 포스트 댓글 조회/등록
 - 일간 방문자 수(Asia/Seoul 기준) 및 누적 방문자 수 표시
-- 운동일지 조회/등록 (`/workouts`)
 - 에세이/노트/소개 페이지 라우팅
 
 ## 기술 스택
@@ -78,7 +77,7 @@ npm start
 
 ## Supabase 데이터 이관
 
-기존 Supabase(`blog_daily_views`, `post_comments`, `workout_logs`) 데이터를 Firestore로 옮기려면 Firebase Console **프로젝트 설정 → 서비스 계정**에서 비공개 키 JSON을 발급한 뒤 실행합니다.
+기존 Supabase(`blog_daily_views`, `post_comments`) 데이터를 Firestore로 옮기려면 Firebase Console **프로젝트 설정 → 서비스 계정**에서 비공개 키 JSON을 발급한 뒤 실행합니다.
 
 먼저 `--dry-run`으로 건수를 확인할 수 있습니다.
 

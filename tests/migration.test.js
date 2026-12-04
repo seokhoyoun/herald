@@ -3,7 +3,6 @@ import test from "node:test";
 import {
   transformCommentRow,
   transformDailyViewRow,
-  transformWorkoutRow,
 } from "../scripts/migrate-supabase-to-firestore.mjs";
 
 const FakeTimestamp = {
@@ -69,32 +68,6 @@ test("transformCommentRow skips spam/deleted and preserves approved comments", (
       body: "좋은 글입니다",
       created_at: { kind: "timestamp", iso: "2026-02-27T01:02:03.000Z" },
       updated_at: { kind: "timestamp", iso: "2026-02-27T01:02:03.000Z" },
-    },
-  });
-});
-
-test("transformWorkoutRow preserves workout fields and timestamps", () => {
-  const result = transformWorkoutRow(
-    {
-      id: "w1",
-      author_id: "u1",
-      title: "하체 운동",
-      content: "스쿼트 5x5",
-      workout_date: "2026-02-26",
-      created_at: "2026-02-26T10:00:00.000Z",
-    },
-    FakeTimestamp,
-  );
-
-  assert.deepEqual(result, {
-    id: "w1",
-    data: {
-      author_id: "u1",
-      title: "하체 운동",
-      content: "스쿼트 5x5",
-      workout_date: "2026-02-26",
-      created_at: { kind: "timestamp", iso: "2026-02-26T10:00:00.000Z" },
-      updated_at: { kind: "timestamp", iso: "2026-02-26T10:00:00.000Z" },
     },
   });
 });
